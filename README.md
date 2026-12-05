@@ -56,7 +56,7 @@ You need Node.js 20.9 or later, Postgres, and your own Google and Meta developer
 
 ```sh
 npm ci
-cp .env.example .env.local   # fill in DATABASE_URL, OAuth client IDs and secrets
+cp .env.example .env.local   # fill in DATABASE_URL (keep sslmode=verify-full for hosted databases), OAuth client IDs and secrets
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"   # ADS_TOKEN_ENCRYPTION_KEY
 npx auth@latest migrate      # Better Auth tables
 npm run db:setup             # ad_connections table
