@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+supabase/functions/.env
+.secrets/
+node_modules/
+.DS_Store
+.next/
+*.tsbuildinfo
+
+# Local tools and historical visual captures
+.vercel/
+.claude/settings.local.json
+.hallmark/
+/*.png
+/*.jpg
+/*.jpeg
+
+# Browser artifacts may include page/session data
+playwright-report/
+test-results/
+.playwright/
+.playwright-cli/

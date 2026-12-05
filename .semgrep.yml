@@ -1,0 +1,24 @@
+rules:
+  - id: ads-no-eval
+    languages: [typescript, javascript]
+    message: Avoid evaluating runtime strings; use explicit parsing and validated operations.
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: ads-no-shell-exec
+    languages: [typescript, javascript]
+    message: Shell execution needs explicit security review; prefer argument-based APIs without shell expansion.
+    severity: ERROR
+    pattern-either:
+      - pattern: $CP.exec(...)
+      - pattern: exec(...)
+      - pattern: $CP.execSync(...)
+      - pattern: execSync(...)
+  - id: ads-no-raw-html
+    languages: [typescript, javascript]
+    message: Raw HTML insertion needs explicit sanitization review.
+    severity: ERROR
+    pattern-either:
+      - pattern: $EL.innerHTML = $VALUE
+      - pattern: $EL.outerHTML = $VALUE
