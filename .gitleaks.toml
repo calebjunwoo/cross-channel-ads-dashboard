@@ -1,0 +1,7 @@
+# Use the default rules and ignore only the documented placeholder in .env.example.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder value in .env.example"
+regexes = ['''replace_with_64_hex_characters''']
